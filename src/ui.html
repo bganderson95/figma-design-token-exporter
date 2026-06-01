@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arc Themes Token Exporter</title>
+    <!-- styles -->
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Arc XP Themes</p>
+        <h1>Token Exporter</h1>
+        <p class="lede">Export Figma Variables into <code>themes/styles/global.json</code> and <code>themes/styles/alias.json</code>.</p>
+      </header>
+
+      <section class="panel">
+        <label>
+          Zip file name
+          <input id="zipFileName" type="text" value="arc-themes-tokens.zip" />
+        </label>
+
+        <label>
+          Number handling
+          <select id="numberFormat">
+            <option value="infer" selected>Infer units from token name</option>
+            <option value="raw">Raw numbers</option>
+            <option value="px">Convert all numbers to px</option>
+            <option value="rem">Convert all numbers to rem</option>
+          </select>
+        </label>
+
+        <label>
+          Rem base px
+          <input id="remBasePx" type="number" min="1" value="16" />
+        </label>
+
+        <label class="checkbox">
+          <input id="dedupeAliasModeOverrides" type="checkbox" checked />
+          <span>Only export non-default alias overrides for breakpoint modes</span>
+        </label>
+
+        <label class="checkbox">
+          <input id="includeBreakpoints" type="checkbox" checked />
+          <span>Export <code>breakpoints.json</code> when a Breakpoints collection exists</span>
+        </label>
+
+        <label class="checkbox">
+          <input id="includeInferredBreakpoints" type="checkbox" />
+          <span>Create placeholder breakpoints from alias modes when no Breakpoints collection exists</span>
+        </label>
+      </section>
+
+      <section class="actions">
+        <button id="exportButton">Export ZIP</button>
+        <button id="closeButton" class="secondary">Close</button>
+      </section>
+
+      <section id="status" class="status" aria-live="polite">Ready.</section>
+    </main>
+    <!-- scripts -->
+  </body>
+</html>

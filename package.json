@@ -1,0 +1,19 @@
+{
+  "name": "figma-arc-themes-token-exporter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Figma plugin scaffold that exports Arc XP Themes global and alias tokens into themes/styles JSON files.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "*",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
